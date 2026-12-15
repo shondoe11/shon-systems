@@ -94,6 +94,16 @@ html {
   }
 }
 
+/* tailwind v4, <button> -> default arrow cursor. every button on this site is real ctrl
+    (settings toggles, quality picker, reset, settings icon, back-to-top), so show hand.
+    in base layer so utilities like `disabled:cursor-default` still win. */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
 body {
   background: var(--bg);
   color: var(--fg);
